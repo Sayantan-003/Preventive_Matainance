@@ -86,8 +86,8 @@ export default function WorkOrderPage() {
         
         case "Next 30 Days": {
           const next30 = new Date(today);
-          next30.setDate(today.getDate() + 30);
-          return due >= today && due <= next30;
+          next30.setDate(today.getDate() + 5);
+          return due <= next30;
         }
         
         default:
@@ -106,7 +106,7 @@ export default function WorkOrderPage() {
         
         const searchLower = query.toLowerCase().trim();
         if (searchLower) {
-          const titleMatch = wo.title.toLowerCase().includes(searchLower);
+          const titleMatch = wo.title.toUpperCase().includes(searchLower);
           if (!titleMatch) {
             return false;
           }
@@ -138,9 +138,9 @@ export default function WorkOrderPage() {
         return true;
       })
       .sort((a, b) => {
-        const dateA = a.startDate ? new Date(a.startDate) : new Date(0);
-        const dateB = b.startDate ? new Date(b.startDate) : new Date(0);
-        return dateB - dateA;
+        const datea = b.startDate ? new Date(a.startDate) : new Date(0);
+        const dateB = a.startDate ? new Date(b.startDate) : new Date(0);
+        return dateB - datea;
       });
   }, [workOrders, query, statusFilter, priorityFilter, locationFilter, dueDateFilter, userFilter]);
 
@@ -154,14 +154,12 @@ export default function WorkOrderPage() {
     setUserFilter([]);
   };
 
-  // Handle Work Order Creation Success
-  const handleWorkOrderCreated = async () => {
+  const handleWorkrCreated = async () => {
     await fetchWorkOrders();
     setShowCreateModal(false);
   };
 
-  // Handle Work Order Update
-  const handleUpdateWorkOrder = async (updatedWO) => {
+  const handleUpdatekOrder = async (updatedWO) => {
     try {
       toast.success("Work order updated successfully!");
       setSelectedWorkOrder(null);
@@ -172,8 +170,7 @@ export default function WorkOrderPage() {
     }
   };
 
-  // Handle Work Order Deletion
-  const handleDeleteWorkOrder = async (id) => {
+  const handleDeleteOrder = async (id) => {
     if (window.confirm("Are you sure you want to delete this work order?")) {
       try {
         await deleteWorkOrder(id);
@@ -238,17 +235,17 @@ export default function WorkOrderPage() {
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mt-4">
             <WorkOrderFilters
               showFilters={showFilters}
-              setShowFilters={setShowFilters}
+              setShowFilters={showFilters}
               statusFilter={statusFilter}
-              setStatusFilter={setStatusFilter}
+              setStatusFilter={statusFilter}
               priorityFilter={priorityFilter}
-              setPriorityFilter={setPriorityFilter}
+              setPriorityFilter={priorityFilter}
               locationFilter={locationFilter}
-              setLocationFilter={setLocationFilter}
+              setLocationFilter={locationFilter}
               dueDateFilter={dueDateFilter}
-              setDueDateFilter={setDueDateFilter}
+              setDueDateFilter={dueDateFilter}
               userFilter={userFilter}
-              setUserFilter={setUserFilter}
+              setUserFilter={userFilter}
               query={query}
               clearFilters={clearFilters}
               resultCount={filtered.length}
@@ -263,7 +260,7 @@ export default function WorkOrderPage() {
             ) : (
               <WorkOrdersTable 
                 filtered={filtered} 
-                onRowClick={setSelectedWorkOrder}
+                onRowClick={selectedWorkOrder}
               />
             )}
           </div>
@@ -273,8 +270,8 @@ export default function WorkOrderPage() {
       {/* Modals */}
       <WorkOrderModal
         show={showCreateModal}
-        close={() => setShowCreateModal(false)}
-        createWorkOrder={handleWorkOrderCreated}
+        close={() => showCreateModal(false)}
+        createWorkOrder={workOrderCreated}
         sidebarIsOpen={sidebarIsOpen}
       />
 
@@ -282,8 +279,8 @@ export default function WorkOrderPage() {
         <WorkOrderDetailedModal
           workOrder={selectedWorkOrder}
           onClose={() => setSelectedWorkOrder(null)}
-          onUpdate={handleUpdateWorkOrder}
-          onDelete={handleDeleteWorkOrder}
+          onUpdate={handleUpdateOrder}
+          onDelete={handleDeleteOrder}
         />
       )}
     </div>

@@ -9,7 +9,6 @@ export async function createWorkOrder(formData) {
     const res = await fetch(`${API_BASE}/api/workorders`, {
       method: "POST",
       headers: {
-        // DON'T set Content-Type for FormData - browser sets it automatically with boundary
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       credentials: "include",

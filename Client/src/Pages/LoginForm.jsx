@@ -505,7 +505,7 @@ const LoginForm = () => {
   // Show loading spinner while checking auth state
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-teal-50 flex items-center justify-center">
+      <div className="min-h-screen from-slate-100 via-blue-50 to-teal-50 flex items-center justify-center">
         <div className="flex flex-col items-center space-y-4">
           <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
           <p className="text-gray-600">Loading...</p>
@@ -518,7 +518,7 @@ const LoginForm = () => {
     <div className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Background */}
       <div 
-        className="absolute inset-0 bg-gradient-to-br from-slate-100 via-blue-50 to-teal-50"
+        className="absolute inset-0  from-slate-100 via-blue-50 to-teal-50"
         style={{
           backgroundImage: 'url("/images/bg_video.gif")', 
           backgroundSize: 'screen',
@@ -552,7 +552,7 @@ const LoginForm = () => {
           
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-600 to-teal-600 rounded-full mb-4 shadow-lg transform transition-all duration-300 hover:scale-110">
+            <div className="inline-flex items-center justify-center w-16 h-16  from-blue-600 to-teal-600 rounded-full mb-4 shadow-lg transform transition-all duration-300 hover:scale-110">
               <Wrench className="w-8 h-8 text-white" />
             </div>
             <h1 className="text-3xl font-bold text-gray-900 mb-2 tracking-tight">MaintenancePro</h1>
@@ -562,7 +562,7 @@ const LoginForm = () => {
           {/* Error Message */}
           {error && (
             <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-center space-x-3 animate-pulse">
-              <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0" />
+              <AlertCircle className="w-5 h-5 text-red-500 " />
               <p className="text-red-700 text-sm">{error}</p>
             </div>
           )}
@@ -572,7 +572,7 @@ const LoginForm = () => {
             {/* Username Input */}
             <div className="relative group">
               <div
-                className={`absolute inset-0 bg-gradient-to-r from-blue-100 to-blue-50 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 ${
+                className={`absolute inset-0  from-blue-100 to-blue-50 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 ${
                   focusedField === 'username' ? 'opacity-100' : ''
                 }`}
               />
@@ -609,7 +609,7 @@ const LoginForm = () => {
             {/* Password Input */}
             <div className="relative group">
               <div
-                className={`absolute inset-0 bg-gradient-to-r from-blue-100 to-blue-50 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 ${
+                className={`absolute inset-0 from-blue-100 to-blue-50 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 ${
                   focusedField === 'password' ? 'opacity-100' : ''
                 }`}
               />
@@ -698,10 +698,10 @@ const LoginForm = () => {
             <button
               type="submit"
               disabled={isLogging || !username || !password}
-              className="w-full bg-gradient-to-r from-blue-600 to-teal-600 text-white py-3 px-4 rounded-xl font-medium hover:from-blue-700 hover:to-teal-700 focus:ring-4 focus:ring-blue-500/25 transition-all duration-300 transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg group relative overflow-hidden"
+              className="w-full  from-blue-600 to-teal-600 text-white py-3 px-4 rounded-xl font-medium hover:from-blue-700 hover:to-teal-700 focus:ring-4 focus:ring-blue-500/25 transition-all duration-300 transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg group relative overflow-hidden"
             >
               {/* Button shine effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+              <div className="absolute inset-0  from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
               <div className="relative flex items-center justify-center">
                 {isLogging ? (
                   <div className="flex items-center gap-2">

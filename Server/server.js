@@ -2,7 +2,7 @@
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
-import dotenvFlow from "dotenv-flow";
+import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
 import connectDB from "./config/db.js";
@@ -14,7 +14,7 @@ import authRoutes from "./routes/auth.routes.js"
 import cookieParser from 'cookie-parser';
 
 
-dotenvFlow.config(); // Load .env or .env.development
+dotenv.config(); 
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -28,8 +28,8 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions));
-app.use(express.json({ limit: "50mb" }));
-app.use(express.urlencoded({ extended: true, limit: "50mb" }));
+app.use(express.json({ limit: "0.2mb" }));
+app.use(express.urlencoded({ extended: true, limit: "0.2mb" }));
 app.use(cookieParser());
 
 // =================== Routes ===================
@@ -42,7 +42,7 @@ app.use("/api", verifyToken, uploadRoutes);
 app.use("/api/workorders", verifyToken, workOrderRoutes);
 
 // =================== DB + Server Start ===================
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 500;
 
 const startServer = async () => {
   try {

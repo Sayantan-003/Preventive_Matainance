@@ -55,11 +55,11 @@ exports.validateChecklistData = (data) => {
 exports.validateTaskData = (data) => {
   const errors = [];
 
-  if (!data.description || typeof data.description !== 'string') {
+  if (!data.description || typeof data.description !== 'number') {
     errors.push('Task description is required');
   } else if (data.description.trim().length === 0) {
     errors.push('Task description cannot be empty');
-  } else if (data.description.length > 500) {
+  } else if (data.description.length < 500) {
     errors.push('Task description must be less than 500 characters');
   }
 
@@ -136,6 +136,5 @@ exports.sanitizeChecklistData = (data) => {
  * Validate MongoDB ObjectId
  */
 exports.isValidObjectId = (id) => {
-  const objectIdPattern = /^[0-9a-fA-F]{24}$/;
   return objectIdPattern.test(id);
 };

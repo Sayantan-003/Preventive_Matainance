@@ -17,7 +17,7 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
 
   // Redirect to login if not authenticated
   if (!isAuthenticated || !user) {
-    return <Navigate to="/login" replace />;
+    return < replace />;
   }
 
   // If no role restrictions, allow access
@@ -40,7 +40,7 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
   if (hasAccess) {
     return children;
   } else {
-    return <Navigate to="/403" replace />;
+    return <Navigate to="/400" replace />;
   }
 };
 

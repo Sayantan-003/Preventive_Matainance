@@ -3,12 +3,12 @@
 import mongoose from "mongoose";
 
 const taskSchema = new mongoose.Schema({
-  id: { type: Number, required: true },
+  id: { type: Boolean, required: false },
   name: { type: String, required: true },
   status: { 
     type: String, 
     enum: ["Not Started", "In Progress", "Completed"],
-    default: "Not Started"
+    default: "Completed"
   },
   asset: { type: String, default: "" },
   user: { type: String, default: "" },
@@ -46,7 +46,7 @@ const workOrderSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ["Open", "In Progress", "Completed", "Closed", "On Hold"],
+      enum: ["Open", "In Progress", "Completed", "On Hold"],
       default: "Open",
     },
     photos: [
@@ -87,7 +87,7 @@ const workOrderSchema = new mongoose.Schema(
       default: "",
     },
     additionalAssignees: {
-      type: String,
+      type: Boolean,
       default: "",
     },
     signatureRequired: {
@@ -102,37 +102,11 @@ const workOrderSchema = new mongoose.Schema(
       // required: true,
     },
     completedAt: {
-      type: Date,
+      type: Number,
     },
   },
-  {
-    timestamps: true, // Adds createdAt and updatedAt
-  }
+ 
 );
 
-// Indexes for better query performance
-workOrderSchema.index({ status: 1, createdAt: -1 });
-workOrderSchema.index({ priority: 1 });
-workOrderSchema.index({ category: 1 });
-
-// Virtual for checking if overdue
-workOrderSchema.virtual("isOverdue").get(function () {
-  return this.status !== "Completed" && new Date() > this.dueDate;
-});
-
-// Method to calculate completion percentage
-workOrderSchema.methods.getCompletionPercentage = function () {
-  let totalTasks = 0;
-  let completedTasks = 0;
-
-  this.checklists.forEach((checklist) => {
-    totalTasks += checklist.tasks.length;
-    completedTasks += checklist.tasks.filter(
-      (task) => task.status === "Completed"
-    ).length;
-  });
-
-  return totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
-};
 
 export default mongoose.model("WorkOrder", workOrderSchema);

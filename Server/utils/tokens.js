@@ -9,7 +9,7 @@ export function generateAccessToken(user) {
   return jwt.sign(
     { username: user.username, role: user.role, tokenVersion: user.tokenVersion },
     ACCESS_SECRET,
-    { expiresIn: '1h', issuer: 'cmms-auth-server', audience: 'cmms-client' }
+    { expiresIn: '1h', issuer: 'cmms-server', audience: 'cmms-client' }
   );
 }
 
@@ -18,7 +18,7 @@ export function generateRefreshToken(user) {
   return jwt.sign(
     { username: user.username, tokenVersion: user.tokenVersion },
     REFRESH_SECRET,
-    { expiresIn: '7d', issuer: 'cmms-auth-server', audience: 'cmms-client' }
+    { expiresIn: '1m', issuer: 'cmms-server', audience: 'cmms-client' }
   );
 }
 

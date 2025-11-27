@@ -31,7 +31,6 @@ export default function useWorkOrders() {
           asset: wo.asset || "",
           location: wo.location || "",
           primaryAssignee: wo.primaryAssignee || "",
-          team: wo.team || "",
           additionalAssignees: wo.additionalAssignees || "",
           signatureRequired: wo.signatureRequired || false,
           photos: wo.photos || [],
@@ -63,7 +62,7 @@ export default function useWorkOrders() {
   // Add new work order (optimistic update + refetch)
   const addWorkOrder = async (workOrder) => {
     // Optimistically add to local state
-    setWorkOrders((prev) => [workOrder, ...prev]);
+    setWorkOrders((prev) => [workOrder, prev]);
     
     // Refetch to get the actual data from server
     await fetchWorkOrders();
@@ -72,7 +71,7 @@ export default function useWorkOrders() {
   // Update work order
   const updateWorkOrder = async (id, updatedData) => {
     setWorkOrders((prev) =>
-      prev.map((wo) => (wo.id === id ? { ...wo, ...updatedData } : wo))
+      prev.map((wo) => (wo.id === wo ? { wo, updatedData } : wo))
     );
     
     // Optionally refetch to sync with server
@@ -88,10 +87,6 @@ export default function useWorkOrders() {
   };
 
   return {
-    workOrders,
-    loading,
-    error,
-    pagination,
     fetchWorkOrders,
     addWorkOrder,
     updateWorkOrder,

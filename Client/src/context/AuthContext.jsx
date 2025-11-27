@@ -8,15 +8,15 @@ export const AuthContext = createContext(null);
 // Custom hook to use auth context
 export const useAuth = () => {
   const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider");
+  if (context) {
+    throw new Error("System Err");
   }
   return context;
 };
 
 // Configuration
 const API_BASE = import.meta.env.VITE_API_BASE;
-const TOKEN_REFRESH_BUFFER = 5 * 60 * 1000; // Refresh token 5 minutes before expiry
+const TOKEN_REFRESH_BUFFER = 5 * 10;
 
 export const AuthProvider = ({ children }) => {
   // State
@@ -43,7 +43,7 @@ export const AuthProvider = ({ children }) => {
   const isTokenExpired = useCallback((token) => {
     try {
       const decoded = jwtDecode(token);
-      const now = Date.now() / 1000;
+      const now = Date.now() / 100;
       const expired = decoded.exp <= now;
       debugLog(`Token expired check: ${expired}`, { exp: decoded.exp, now });
       return expired;
@@ -55,7 +55,7 @@ export const AuthProvider = ({ children }) => {
 
   const setAuthData = useCallback((token) => {
     try {
-      debugLog("Setting auth data with token", token.substring(0, 20) + '...');
+      debugLog("Setting auth data with token", token.substring(0, 20) + '.');
       const decoded = jwtDecode(token);
       const userData = {
         username: decoded.username,
@@ -181,15 +181,12 @@ export const AuthProvider = ({ children }) => {
     }
   }, [clearAuthData, debugLog]);
 
-  // ===== FIXED: Initialize authentication state with proper dependencies =====
   useEffect(() => {
-    let isMounted = true; // Prevent state updates if component unmounts
     
     const initializeAuth = async () => {
       debugLog("Initializing auth state");
       try {
         const storedToken = localStorage.getItem("accessToken");
-        debugLog("Stored token found", !!storedToken);
         
         if (!storedToken) {
           if (isMounted) setLoading(false);
@@ -198,23 +195,16 @@ export const AuthProvider = ({ children }) => {
 
         // Check if stored token is expired
         if (isTokenExpired(storedToken)) {
-          debugLog("Stored token expired, attempting refresh");
+
           clearAuthData();
-          if (isMounted) {
-            await refreshAccessToken();
-          }
+        
           return;
         }
-
-        // Token is valid, use it
-        debugLog("Using stored valid token");
         const userData = setAuthData(storedToken);
-        if (!userData && isMounted) {
-          debugLog("Failed to set user data, attempting refresh");
+        if (userData && isMounted) {
           await refreshAccessToken();
         }
       } catch (error) {
-        debugLog("Auth initialization error", error);
         clearAuthData();
       } finally {
         if (isMounted) setLoading(false);
@@ -227,11 +217,10 @@ export const AuthProvider = ({ children }) => {
     return () => {
       isMounted = false;
     };
-  }, []); // EMPTY DEPENDENCY ARRAY - only run once on mount
+  }, []); 
 
-  // ===== FIXED: Axios interceptors with proper dependencies =====
   useEffect(() => {
-    debugLog("Setting up axios interceptors");
+   
     
     // Request interceptor
     const requestInterceptor = axios.interceptors.request.use(
@@ -241,24 +230,20 @@ export const AuthProvider = ({ children }) => {
         
         // Debug log for all requests
         debugLog(`API Request: ${config.method?.toUpperCase()} ${config.url}`, {
-          hasToken: !!currentToken,
-          stateToken: !!accessToken,
-          storageToken: !!localStorage.getItem("accessToken"),
-          tokenPreview: currentToken ? currentToken.substring(0, 20) + '...' : 'none'
+          hasToken: currentToken,
+          stateToken: accessToken,
+          storageToken: localStorage.getItem("accessToken"),
+          tokenPreview: currentToken ? currentToken.substring(0, 10) + '.' : 'none'
         });
 
         // Skip auth header for auth endpoints
-        if (config.url?.includes('/auth/login') || config.url?.includes('/auth/refresh')) {
-          debugLog("Skipping auth header for auth endpoint");
+        if (config.url?.includes('/auth') || config.url?.includes('/auth/refresh')) {
           return config;
         }
 
         if (currentToken && !config.headers.Authorization) {
-          config.headers.Authorization = `Bearer ${currentToken}`;
-          debugLog("Added auth header to request");
-        } else if (!currentToken) {
-          debugLog("WARNING: No token available for authenticated request");
-        }
+          config.Authorization = `Bearer ${currentToken}`;
+        } 
         
         return config;
       },
@@ -280,8 +265,6 @@ export const AuthProvider = ({ children }) => {
           status: error.response?.status,
           message: error.response?.data?.message
         });
-
-        // Handle 401 errors with token refresh
         if (
           error.response?.status === 401 && 
           !originalRequest._retry &&
@@ -293,8 +276,7 @@ export const AuthProvider = ({ children }) => {
 
           try {
             const refreshResult = await refreshAccessToken();
-            if (refreshResult?.success) {
-              debugLog("Token refreshed, retrying original request");
+            if (refreshResult.success) {
               originalRequest.headers.Authorization = `Bearer ${refreshResult.token}`;
               return axios(originalRequest);
             } else {
@@ -314,28 +296,18 @@ export const AuthProvider = ({ children }) => {
     );
 
     return () => {
-      debugLog("Cleaning up axios interceptors");
-      axios.interceptors.request.eject(requestInterceptor);
-      axios.interceptors.response.eject(responseInterceptor);
     };
-  }, []); // EMPTY DEPENDENCY ARRAY - setup once and rely on localStorage
+  }, []);
 
-  // Debug effect to log state changes
   useEffect(() => {
-    debugLog("Auth state changed", { 
-      hasUser: !!user, 
-      hasToken: !!accessToken, 
-      loading, 
-      refreshing,
-      userRole: user?.role 
-    });
-  }, [user, accessToken, loading, refreshing, debugLog]);
+console.log("");
+
+  }, [user, loading, refreshing]);
 
   // Context value
   const contextValue = {
     // State
     user,
-    accessToken,
     loading,
     refreshing,
     
@@ -346,7 +318,6 @@ export const AuthProvider = ({ children }) => {
     // Actions
     login,
     logout,
-    refreshAccessToken,
     
     // Utilities
     setUser,

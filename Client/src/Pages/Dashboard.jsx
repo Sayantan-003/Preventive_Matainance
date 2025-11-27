@@ -520,7 +520,6 @@
 
 //Dashboard.jsx:
 import { useState, useMemo } from "react";
-import { toast } from "react-hot-toast"; 
 import Sidebar from "../components/layout/Sidebar";
 import Header from "../components/layout/Header";
 import WorkOrderFilters from "../components/workOrders/WorkOrderFilters";
@@ -582,12 +581,10 @@ export default function Dashboard() {
       // TODO: Add API call to update work order
       // await updateWorkOrder(updatedWO.id, updatedWO);
       
-      toast.success("Work order updated successfully!");
       setSelectedWorkOrder(null);
       await fetchWorkOrders();
     } catch (err) {
       console.error("Error updating work order:", err);
-      toast.error("Failed to update work order.");
     }
   };
 
@@ -611,7 +608,7 @@ export default function Dashboard() {
     <div className="flex min-h-screen bg-slate-50">
       {/* Sidebar */}
       <div
-        className={`fixed top-0 left-0 h-screen bg-white shadow-lg transform transition-transform duration-300 ease-in-out z-40 w-64 flex-shrink-0
+        className={`fixed top-0 left-0 h-screen bg-white shadow-lg transform transition-transform duration-300 ease-in-out z-40 w-64 shrink-0
         ${sidebarIsOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
         <Sidebar />
@@ -699,3 +696,5 @@ export default function Dashboard() {
     </div>
   );
 }
+
+

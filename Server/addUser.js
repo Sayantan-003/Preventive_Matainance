@@ -14,7 +14,6 @@ const MONGO_URI = process.env.MONGO_URI;
 
 // Allowed roles in the system
 const ALLOWED_ROLES = [
-  'admin',
   'technician',
   'supervisor'
 ];

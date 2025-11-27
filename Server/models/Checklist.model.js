@@ -81,7 +81,6 @@ checklistSchema.methods.calculateCompletionPercentage = function() {
     this.completionPercentage = 0;
   } else {
     const completedCount = this.tasks.filter(task => task.isCompleted).length;
-    this.completionPercentage = Math.round((completedCount / this.tasks.length) * 100);
   }
   return this.completionPercentage;
 };
@@ -99,11 +98,6 @@ checklistSchema.pre('save', function(next) {
   
   next();
 });
-
-// Index for faster queries
-checklistSchema.index({ organization: 1, createdBy: 1 });
-checklistSchema.index({ status: 1 });
-checklistSchema.index({ createdAt: -1 });
 
 const Checklist = mongoose.model('Checklist', checklistSchema);
 

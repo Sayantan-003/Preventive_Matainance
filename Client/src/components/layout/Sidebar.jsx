@@ -117,7 +117,6 @@ export default function Sidebar({ activeSection, onNavigate }) {
 
       {/* Main Navigation */}
       <div className="p-4 flex-1 overflow-y-auto">
-        <nav className="space-y-1 text-sm">
           <button
             onClick={() => handleNavClick("work-orders")}
             className={`w-full flex items-center gap-3 p-2.5 rounded-lg font-medium border cursor-pointer transition-colors ${
@@ -189,7 +188,6 @@ export default function Sidebar({ activeSection, onNavigate }) {
             <MessageSquare className="w-5 h-5" />
             Requests
           </button>
-        </nav>
 
         {/* Secondary Section */}
         <div className="mt-6 border-t border-slate-200 pt-4 text-sm text-slate-500 space-y-5">
